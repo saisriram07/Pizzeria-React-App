@@ -1,0 +1,154 @@
+.order-page {
+  width: 100%;
+  min-height: calc(100vh - 120px);
+  background-color: #ffffff;
+  padding: 35px 20px 60px;
+}
+
+.order-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.order-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 30px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.pizza-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.pizza-card {
+  min-height: 310px;
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #999999;
+  background-color: #ffffff;
+  padding: 18px;
+}
+
+.pizza-info {
+  width: 65%;
+  padding-right: 15px;
+}
+
+.pizza-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pizza-heading h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.food-type {
+  width: 18px;
+  height: 18px;
+  border: 2px solid;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.food-type.veg {
+  color: green;
+  border-color: green;
+}
+
+.food-type.nonveg {
+  color: red;
+  border-color: red;
+}
+
+.pizza-description {
+  margin-top: 10px;
+  margin-bottom: 12px;
+  color: #555555;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pizza-details {
+  margin-top: 8px;
+}
+
+.pizza-details strong {
+  font-size: 13px;
+  color: #333333;
+}
+
+.pizza-details p {
+  margin: 3px 0;
+  font-size: 12px;
+  color: #555555;
+  line-height: 1.5;
+}
+
+.pizza-price {
+  margin-top: 15px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.pizza-image-section {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pizza-image {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.add-cart-btn {
+  margin-top: 15px;
+  padding: 9px 18px;
+  background-color: #f5a623;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.add-cart-btn:hover {
+  background-color: #df8f0d;
+}
+
+@media (max-width: 900px) {
+  .pizza-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .pizza-card {
+    flex-direction: column;
+  }
+
+  .pizza-info,
+  .pizza-image-section {
+    width: 100%;
+  }
+
+  .pizza-image-section {
+    margin-top: 15px;
+  }
+}

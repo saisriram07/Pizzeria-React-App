@@ -1,0 +1,56 @@
+.topping-img{
+
+    width:90px;
+
+    height:90px;
+
+    object-fit:cover;
+
+    border-radius:6px;
+}
+
+.total-box{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:30px;
+
+    padding:20px;
+
+    background:#f8f9fa;
+
+    border-radius:8px;
+}
+
+.total-box h3{
+
+    margin:0;
+
+    color:#d35400;
+
+    font-weight:bold;
+}
+
+.table td{
+
+    vertical-align:middle;
+}
+
+.table th{
+
+    text-align:center;
+}
+
+.table td{
+
+    text-align:center;
+}
+
+.table tbody tr:hover{
+
+    background:#fff7e6;
+}
