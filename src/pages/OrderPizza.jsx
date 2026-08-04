@@ -1,115 +1,192 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import pizzas from "../data/pizzas.json";
 import { CartContext } from "../context/CartContext";
 import "./OrderPizza.css";
 
 function OrderPizza() {
+  const navigate = useNavigate();
+
   const { addToCart } = useContext(CartContext);
 
+  const [search, setSearch] = useState("");
+
+  const [filter, setFilter] = useState("all");
+
+  const filteredPizzas = pizzas.filter((pizza) => {
+    const matchName = pizza.name
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchType =
+      filter === "all" ? true : pizza.type === filter;
+
+    return matchName && matchType;
+  });
+
   return (
-    <div className="container mt-4">
+    <div className="order-page">
 
-      <h2 className="text-center mb-4">
-        Order Pizza
-      </h2>
+      <div className="order-container">
 
-      <div className="row">
+        <div className="order-header">
 
-        {pizzas.map((pizza) => (
+          <h2 className="order-title">
+            Order Pizza
+          </h2>
 
-          <div className="col-lg-6 mb-4" key={pizza.id}>
+          <div className="order-controls">
 
-            <div className="card shadow h-100">
+            <input
+              type="text"
+              placeholder="Search pizzas..."
+              className="search-box"
+              value={search}
+              onChange={(e) =>
+                setSearch(e.target.value)
+              }
+            />
 
-              <div className="row g-0">
+            <div className="filter-buttons">
 
-                <div className="col-md-4 d-flex align-items-center justify-content-center">
+              <button
+                className={
+                  filter === "all"
+                    ? "active-filter"
+                    : ""
+                }
+                onClick={() => setFilter("all")}
+              >
+                All
+              </button>
 
-                  <img
-                    src={pizza.image}
-                    alt={pizza.name}
-                    className="img-fluid rounded-start"
-                    style={{
-                      width: "180px",
-                      height: "180px",
-                      objectFit: "cover",
-                      padding: "10px",
-                    }}
-                  />
+              <button
+                className={
+                  filter === "veg"
+                    ? "active-filter"
+                    : ""
+                }
+                onClick={() => setFilter("veg")}
+              >
+                Veg
+              </button>
 
-                </div>
-
-                <div className="col-md-8">
-
-                  <div className="card-body">
-
-                    <div className="d-flex justify-content-between">
-
-                      <h5>{pizza.name}</h5>
-
-                      <span
-                        className={
-                          pizza.type === "veg"
-                            ? "badge bg-success"
-                            : "badge bg-danger"
-                        }
-                      >
-                        {pizza.type.toUpperCase()}
-                      </span>
-
-                    </div>
-
-                    <p style={{ fontSize: "14px" }}>
-                      {pizza.description}
-                    </p>
-
-                    <p>
-                      <strong>Ingredients :</strong>
-                    </p>
-
-                    <small>
-                      {pizza.ingredients.join(", ")}
-                    </small>
-
-                    <br />
-                    <br />
-
-                    <p>
-                      <strong>Toppings :</strong>
-                    </p>
-
-                    <small>
-                      {pizza.topping.join(", ")}
-                    </small>
-
-                    <hr />
-
-                    <div className="d-flex justify-content-between align-items-center">
-
-                      <h4 className="text-success">
-                        ₹ {pizza.price}
-                      </h4>
-
-                      <button
-                        className="btn btn-success"
-                        onClick={() => addToCart(pizza)}
-                      >
-                        Add To Cart
-                      </button>
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-              </div>
+              <button
+                className={
+                  filter === "nonveg"
+                    ? "active-filter"
+                    : ""
+                }
+                onClick={() =>
+                  setFilter("nonveg")
+                }
+              >
+                Non-Veg
+              </button>
 
             </div>
 
           </div>
 
-        ))}
+        </div>
+
+        <div className="pizza-grid">
+
+          {filteredPizzas.map((pizza) => (
+
+            <div
+              className="pizza-card"
+              key={pizza.id}
+            >
+
+              <div className="pizza-info">
+
+                <div className="pizza-heading">
+
+                  <h3>{pizza.name}</h3>
+
+                  <span
+                    className={`food-type ${pizza.type}`}
+                  >
+                    ■
+                  </span>
+
+                </div>
+
+                <p className="pizza-description">
+                  {pizza.description}
+                </p>
+
+                <div className="pizza-details">
+
+                  <strong>Ingredients :</strong>
+
+                  <p>
+                    {pizza.ingredients.join(", ")}
+                  </p>
+
+                </div>
+
+                <div className="pizza-details">
+
+                  <strong>Toppings :</strong>
+
+                  <p>
+                    {pizza.topping.join(", ")}
+                  </p>
+
+                </div>
+
+                <div className="pizza-price">
+
+                  ₹{pizza.price}
+
+                </div>
+
+              </div>
+
+              <div className="pizza-image-section">
+
+                <img
+                  src={pizza.image}
+                  alt={pizza.name}
+                  className="pizza-image"
+                />
+                                <button
+                  className="add-cart-btn"
+                  onClick={() => addToCart(pizza)}
+                >
+                  Add To Cart
+                </button>
+
+                <button
+                  className="customize-btn"
+                  onClick={() =>
+                    navigate("/build", {
+                      state: { pizza },
+                    })
+                  }
+                >
+                  Customize
+                </button>
+
+              </div>
+
+            </div>
+
+          ))}
+
+          {filteredPizzas.length === 0 && (
+
+            <div className="text-center mt-5">
+
+              <h4>No Pizza Found</h4>
+
+            </div>
+
+          )}
+
+        </div>
 
       </div>
 

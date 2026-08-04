@@ -3,11 +3,8 @@
 /* ============================= */
 
 .home-page{
-
     margin-top:25px;
-
-    margin-bottom:40px;
-
+    margin-bottom:50px;
     max-width:1050px;
 }
 
@@ -16,26 +13,17 @@
 /* ============================= */
 
 .story-title{
-
     font-size:48px;
-
     font-weight:300;
-
     color:#333;
-
     margin-bottom:30px;
 }
 
 .story-text{
-
     font-size:15px;
-
     color:#666;
-
     line-height:30px;
-
     margin-bottom:20px;
-
     text-align:justify;
 }
 
@@ -44,31 +32,21 @@
 /* ============================= */
 
 .section-row{
-
-    margin-top:55px;
-
-    margin-bottom:55px;
+    margin-top:60px;
+    margin-bottom:60px;
 }
 
 .section-title{
-
     font-size:40px;
-
     font-weight:300;
-
     color:#333;
-
     margin-bottom:25px;
 }
 
 .section-text{
-
     font-size:15px;
-
     color:#666;
-
     line-height:28px;
-
     text-align:justify;
 }
 
@@ -77,30 +55,33 @@
 /* ============================= */
 
 .section-image{
-
     width:100%;
-
-    max-width:450px;
-
-    height:280px;
-
+    max-width:460px;
+    height:300px;
     object-fit:cover;
 
-    transition:.4s;
+    /* Curved Corners */
+    border-radius:25px;
+
+    /* Modern Shadow */
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+
+    /* Smooth Animation */
+    transition:all .35s ease;
 }
 
 .section-image:hover{
+    transform:translateY(-6px) scale(1.03);
 
-    transform:scale(1.03);
+    box-shadow:0 16px 35px rgba(0,0,0,.25);
 }
 
 /* ============================= */
-/* Footer Space */
+/* Footer */
 /* ============================= */
 
 footer{
-
-    margin-top:40px;
+    margin-top:50px;
 }
 
 /* ============================= */
@@ -110,45 +91,30 @@ footer{
 @media(max-width:992px){
 
 .story-title{
-
-font-size:36px;
-
+    font-size:36px;
 }
 
 .section-title{
-
-font-size:30px;
-
-margin-top:20px;
-
+    font-size:30px;
+    margin-top:20px;
 }
 
 .section-row{
-
-margin-top:40px;
-
-margin-bottom:40px;
-
+    margin-top:40px;
+    margin-bottom:40px;
 }
 
 .section-image{
-
-max-width:100%;
-
-height:auto;
-
+    max-width:100%;
+    height:auto;
 }
 
 .story-text{
-
-font-size:14px;
-
+    font-size:14px;
 }
 
 .section-text{
-
-font-size:14px;
-
+    font-size:14px;
 }
 
 }
@@ -156,27 +122,24 @@ font-size:14px;
 @media(max-width:768px){
 
 .story-title{
-
-font-size:30px;
-
+    font-size:30px;
 }
 
 .story-text{
-
-text-align:left;
-
+    text-align:left;
 }
 
 .section-text{
-
-text-align:left;
-
+    text-align:left;
 }
 
 .section-row{
+    text-align:center;
+}
 
-text-align:center;
-
+.section-image{
+    margin:auto;
+    display:block;
 }
 
 }
