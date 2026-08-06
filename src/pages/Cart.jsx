@@ -15,6 +15,20 @@ function Cart() {
     totalAmount,
   } = useContext(CartContext);
 
+  const handleCheckout = () => {
+    const currentUser = JSON.parse(
+      localStorage.getItem("currentUser")
+    );
+
+    if (!currentUser) {
+      alert("Please Login or Register to Continue Checkout.");
+      navigate("/login");
+      return;
+    }
+
+    navigate("/checkout");
+  };
+
   return (
     <div className="container mt-4">
 
@@ -74,8 +88,6 @@ function Cart() {
                       ₹ {item.finalPrice || item.price}
                     </h5>
 
-                    {/* Show selected toppings */}
-
                     {item.toppings &&
                       item.toppings.length > 0 && (
 
@@ -134,11 +146,9 @@ function Cart() {
                     </div>
 
                     <h4 className="mt-3">
-
                       Total : ₹
                       {(item.finalPrice || item.price) *
                         item.quantity}
-
                     </h4>
 
                     <button
@@ -175,7 +185,7 @@ function Cart() {
 
             <button
               className="btn btn-warning btn-lg mt-3"
-              onClick={() => navigate("/checkout")}
+              onClick={handleCheckout}
             >
               Proceed To Checkout
             </button>

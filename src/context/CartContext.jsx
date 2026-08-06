@@ -16,7 +16,7 @@ export const CartProvider = ({ children }) => {
     : "guest_cart";
 
   // -------------------------
-  // Load Cart
+  // Cart
   // -------------------------
 
   const [cart, setCart] = useState([]);
@@ -28,7 +28,7 @@ export const CartProvider = ({ children }) => {
   }, [cartKey]);
 
   // -------------------------
-  // Listen for Login / Logout
+  // Listen Login / Logout
   // -------------------------
 
   useEffect(() => {
@@ -53,7 +53,7 @@ export const CartProvider = ({ children }) => {
   }, [cart, cartKey]);
 
   // -------------------------
-  // Normal Pizza
+  // Add Normal Pizza
   // -------------------------
 
   const addToCart = (pizza) => {
@@ -61,13 +61,15 @@ export const CartProvider = ({ children }) => {
       const exist = prevCart.find(
         (item) =>
           item.id === pizza.id &&
-          (!item.toppings || item.toppings.length === 0)
+          JSON.stringify(item.toppings || []) ===
+            JSON.stringify([])
       );
 
       if (exist) {
         return prevCart.map((item) =>
           item.id === pizza.id &&
-          (!item.toppings || item.toppings.length === 0)
+          JSON.stringify(item.toppings || []) ===
+            JSON.stringify([])
             ? {
                 ...item,
                 quantity: item.quantity + 1,
@@ -88,50 +90,66 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  // -------------------------
-  // Customized Pizza
-  // -------------------------
+// -------------------------
+// Add Customized Pizza
+// -------------------------
 
-  const addCustomizedPizza = (pizza, toppings) => {
-    const toppingPrice = toppings.reduce(
-      (sum, item) => sum + Number(item.price),
-      0
+const addCustomizedPizza = (pizza, toppings) => {
+
+  const toppingPrice = toppings.reduce(
+    (sum, item) => sum + Number(item.price),
+    0
+  );
+
+  const finalPrice = Number(pizza.price) + toppingPrice;
+
+  setCart((prevCart) => {
+
+    // Remove normal pizza if it already exists
+    const updatedCart = prevCart.filter(
+      (item) =>
+        !(
+          item.id === pizza.id &&
+          (item.toppings || []).length === 0
+        )
     );
 
-    const finalPrice = Number(pizza.price) + toppingPrice;
+    // Check if same customized pizza already exists
+    const existing = updatedCart.find(
+      (item) =>
+        item.id === pizza.id &&
+        JSON.stringify(item.toppings || []) ===
+          JSON.stringify(toppings)
+    );
 
-    setCart((prevCart) => {
-      const exist = prevCart.find(
-        (item) =>
-          item.id === pizza.id &&
-          JSON.stringify(item.toppings) ===
-            JSON.stringify(toppings)
+    if (existing) {
+
+      return updatedCart.map((item) =>
+        item.id === pizza.id &&
+        JSON.stringify(item.toppings || []) ===
+          JSON.stringify(toppings)
+          ? {
+              ...item,
+              quantity: item.quantity + 1,
+            }
+          : item
       );
 
-      if (exist) {
-        return prevCart.map((item) =>
-          item.id === pizza.id &&
-          JSON.stringify(item.toppings) ===
-            JSON.stringify(toppings)
-            ? {
-                ...item,
-                quantity: item.quantity + 1,
-              }
-            : item
-        );
-      }
+    }
 
-      return [
-        ...prevCart,
-        {
-          ...pizza,
-          toppings,
-          finalPrice,
-          quantity: 1,
-        },
-      ];
-    });
-  };
+    return [
+      ...updatedCart,
+      {
+        ...pizza,
+        toppings,
+        finalPrice,
+        quantity: 1,
+      },
+    ];
+
+  });
+
+};
 
   // -------------------------
   // Increase Quantity
@@ -142,7 +160,7 @@ export const CartProvider = ({ children }) => {
       prevCart.map((item) =>
         item.id === id &&
         JSON.stringify(item.toppings || []) ===
-          JSON.stringify(toppings || [])
+          JSON.stringify(toppings)
           ? {
               ...item,
               quantity: item.quantity + 1,
@@ -162,7 +180,7 @@ export const CartProvider = ({ children }) => {
         .map((item) =>
           item.id === id &&
           JSON.stringify(item.toppings || []) ===
-            JSON.stringify(toppings || [])
+            JSON.stringify(toppings)
             ? {
                 ...item,
                 quantity: item.quantity - 1,
@@ -171,6 +189,21 @@ export const CartProvider = ({ children }) => {
         )
         .filter((item) => item.quantity > 0)
     );
+  };
+
+  // -------------------------
+  // Get Quantity
+  // -------------------------
+
+  const getItemQuantity = (id, toppings = []) => {
+    const item = cart.find(
+      (item) =>
+        item.id === id &&
+        JSON.stringify(item.toppings || []) ===
+          JSON.stringify(toppings)
+    );
+
+    return item ? item.quantity : 0;
   };
 
   // -------------------------
@@ -184,7 +217,7 @@ export const CartProvider = ({ children }) => {
           !(
             item.id === id &&
             JSON.stringify(item.toppings || []) ===
-              JSON.stringify(toppings || [])
+              JSON.stringify(toppings)
           )
       )
     );
@@ -223,6 +256,7 @@ export const CartProvider = ({ children }) => {
         addCustomizedPizza,
         increaseQuantity,
         decreaseQuantity,
+        getItemQuantity,
         removeItem,
         clearCart,
         totalItems,

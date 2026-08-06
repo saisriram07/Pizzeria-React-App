@@ -7,10 +7,14 @@ import "./OrderPizza.css";
 function OrderPizza() {
   const navigate = useNavigate();
 
-  const { addToCart } = useContext(CartContext);
+  const {
+    addToCart,
+    increaseQuantity,
+    decreaseQuantity,
+    getItemQuantity,
+  } = useContext(CartContext);
 
   const [search, setSearch] = useState("");
-
   const [filter, setFilter] = useState("all");
 
   const filteredPizzas = pizzas.filter((pizza) => {
@@ -23,6 +27,15 @@ function OrderPizza() {
 
     return matchName && matchType;
   });
+
+  const handleCustomize = (pizza) => {
+    localStorage.setItem(
+      "selectedPizza",
+      JSON.stringify(pizza)
+    );
+
+    navigate("/build");
+  };
 
   return (
     <div className="order-page">
@@ -92,89 +105,134 @@ function OrderPizza() {
 
         <div className="pizza-grid">
 
-          {filteredPizzas.map((pizza) => (
+          {filteredPizzas.map((pizza) => {
 
-            <div
-              className="pizza-card"
-              key={pizza.id}
-            >
+            const quantity =
+              getItemQuantity(pizza.id);
 
-              <div className="pizza-info">
+            return (
 
-                <div className="pizza-heading">
+              <div
+                className="pizza-card"
+                key={pizza.id}
+              >
 
-                  <h3>{pizza.name}</h3>
+                <div className="pizza-info">
 
-                  <span
-                    className={`food-type ${pizza.type}`}
+                  <div className="pizza-heading">
+
+                    <h3>{pizza.name}</h3>
+
+                    <span
+                      className={`food-type ${pizza.type}`}
+                    >
+                      ■
+                    </span>
+
+                  </div>
+
+                  <p className="pizza-description">
+                    {pizza.description}
+                  </p>
+
+                  <div className="pizza-details">
+
+                    <strong>
+                      Ingredients :
+                    </strong>
+
+                    <p>
+                      {pizza.ingredients.join(", ")}
+                    </p>
+
+                  </div>
+
+                  <div className="pizza-details">
+
+                    <strong>
+                      Toppings :
+                    </strong>
+
+                    <p>
+                      {pizza.topping.join(", ")}
+                    </p>
+
+                  </div>
+
+                  <div className="pizza-price">
+                    ₹{pizza.price}
+                  </div>
+
+                </div>
+
+                <div className="pizza-image-section">
+
+                  <img
+                    src={pizza.image}
+                    alt={pizza.name}
+                    className="pizza-image"
+                  />
+
+                  {quantity === 0 ? (
+
+                    <button
+                      className="add-cart-btn"
+                      onClick={() =>
+                        addToCart(pizza)
+                      }
+                    >
+                      Add To Cart
+                    </button>
+
+                  ) : (
+
+                    <div className="quantity-box">
+
+                      <button
+                        className="qty-btn"
+                        onClick={() =>
+                          decreaseQuantity(
+                            pizza.id
+                          )
+                        }
+                      >
+                        -
+                      </button>
+
+                      <span className="qty-number">
+                        {quantity}
+                      </span>
+
+                      <button
+                        className="qty-btn"
+                        onClick={() =>
+                          increaseQuantity(
+                            pizza.id
+                          )
+                        }
+                      >
+                        +
+                      </button>
+
+                    </div>
+
+                  )}
+
+                  <button
+                    className="customize-btn"
+                    onClick={() =>
+                      handleCustomize(pizza)
+                    }
                   >
-                    ■
-                  </span>
-
-                </div>
-
-                <p className="pizza-description">
-                  {pizza.description}
-                </p>
-
-                <div className="pizza-details">
-
-                  <strong>Ingredients :</strong>
-
-                  <p>
-                    {pizza.ingredients.join(", ")}
-                  </p>
-
-                </div>
-
-                <div className="pizza-details">
-
-                  <strong>Toppings :</strong>
-
-                  <p>
-                    {pizza.topping.join(", ")}
-                  </p>
-
-                </div>
-
-                <div className="pizza-price">
-
-                  ₹{pizza.price}
+                    Customize
+                  </button>
 
                 </div>
 
               </div>
 
-              <div className="pizza-image-section">
-
-                <img
-                  src={pizza.image}
-                  alt={pizza.name}
-                  className="pizza-image"
-                />
-                                <button
-                  className="add-cart-btn"
-                  onClick={() => addToCart(pizza)}
-                >
-                  Add To Cart
-                </button>
-
-                <button
-                  className="customize-btn"
-                  onClick={() =>
-                    navigate("/build", {
-                      state: { pizza },
-                    })
-                  }
-                >
-                  Customize
-                </button>
-
-              </div>
-
-            </div>
-
-          ))}
+            );
+          })}
 
           {filteredPizzas.length === 0 && (
 

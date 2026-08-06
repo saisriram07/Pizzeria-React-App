@@ -1,30 +1,30 @@
 import React, { useContext, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import toppingsData from "../data/toppings.json";
 import { CartContext } from "../context/CartContext";
 import "./BuildPizza.css";
 
 function BuildPizza() {
   const navigate = useNavigate();
-  const location = useLocation();
 
   const { addCustomizedPizza } = useContext(CartContext);
 
-  // Selected pizza from OrderPizza page
-  const pizza = location.state?.pizza;
+  // Load selected pizza from localStorage
+  const pizza = JSON.parse(
+    localStorage.getItem("selectedPizza")
+  );
 
   const [selectedToppings, setSelectedToppings] = useState([]);
 
-  // Calculate toppings price
   const toppingsPrice = selectedToppings.reduce(
     (sum, item) => sum + Number(item.price),
     0
   );
 
-  // If no pizza is selected
   if (!pizza) {
     return (
       <div className="container mt-5 text-center">
+
         <h2>No Pizza Selected</h2>
 
         <p>Please choose a pizza from Order Pizza.</p>
@@ -35,11 +35,11 @@ function BuildPizza() {
         >
           Go To Order Pizza
         </button>
+
       </div>
     );
   }
 
-  // Select / Unselect toppings
   const toggleTopping = (item) => {
     const exists = selectedToppings.find(
       (top) => top.id === item.id
@@ -59,16 +59,17 @@ function BuildPizza() {
     }
   };
 
-  // Final Total
   const finalPrice =
     Number(pizza.price) + toppingsPrice;
 
-  // Build Pizza
   const handleBuildPizza = () => {
     addCustomizedPizza(
       pizza,
       selectedToppings
     );
+
+    // Remove selected pizza after adding to cart
+    localStorage.removeItem("selectedPizza");
 
     alert("Customized Pizza Added To Cart");
 
@@ -77,6 +78,7 @@ function BuildPizza() {
 
   return (
     <div className="container mt-4 mb-5">
+
       <h2 className="text-center mb-4">
         Build Ur Pizza
       </h2>
@@ -86,22 +88,35 @@ function BuildPizza() {
       </p>
 
       <div className="row">
-        {/* LEFT SIDE */}
+
         <div className="col-lg-8">
+
           <table className="table table-bordered table-hover align-middle">
+
             <thead className="table-dark">
+
               <tr>
+
                 <th width="120">Image</th>
+
                 <th>Topping</th>
+
                 <th width="120">Price</th>
+
                 <th width="100">Select</th>
+
               </tr>
+
             </thead>
 
             <tbody>
+
               {toppingsData.map((item) => (
+
                 <tr key={item.id}>
+
                   <td>
+
                     <img
                       src={item.image}
                       alt={item.tname}
@@ -111,6 +126,7 @@ function BuildPizza() {
                         objectFit: "cover",
                       }}
                     />
+
                   </td>
 
                   <td>{item.tname}</td>
@@ -118,6 +134,7 @@ function BuildPizza() {
                   <td>₹ {item.price}</td>
 
                   <td className="text-center">
+
                     <input
                       type="checkbox"
                       checked={selectedToppings.some(
@@ -127,99 +144,113 @@ function BuildPizza() {
                         toggleTopping(item)
                       }
                     />
+
                   </td>
+
                 </tr>
+
               ))}
+
             </tbody>
+
           </table>
+
         </div>
 
-        {/* RIGHT SIDE */}
         <div className="col-lg-4">
-          <div className="card shadow">
-            <div className="card-body text-center">
+
+          <div className="preview-card">
+
+            <div className="pizza-preview">
+
               <img
                 src={pizza.image}
                 alt={pizza.name}
-                className="img-fluid rounded-circle mb-3"
-                style={{
-                  width: "220px",
-                  height: "220px",
-                  objectFit: "cover",
-                }}
+                className="preview-pizza-img"
               />
 
-              <h3>{pizza.name}</h3>
+              <h2>{pizza.name}</h2>
 
-              <h5 className="text-success">
+              <p className="pizza-price">
                 ₹ {pizza.price}
-              </h5>
+              </p>
 
-              <hr />
+            </div>
 
-              <h5 className="mb-3">
-                Selected Toppings
-              </h5>
+            <div className="selected-box">
+
+              <h5>🍕 Selected Toppings</h5>
 
               {selectedToppings.length === 0 ? (
-                <p className="text-muted">
+
+                <p className="empty-text">
                   No toppings selected
                 </p>
-              ) : (
-                <ul
-                  className="list-group mb-3"
-                  style={{
-                    maxHeight: "220px",
-                    overflowY: "auto",
-                  }}
-                >
-                  {selectedToppings.map((item) => (
-                    <li
-                      key={item.id}
-                      className="list-group-item d-flex justify-content-between"
-                    >
-                      <span>{item.tname}</span>
 
-                      <span>₹ {item.price}</span>
-                    </li>
-                  ))}
-                </ul>
+              ) : (
+
+                selectedToppings.map((item) => (
+
+                  <div
+                    key={item.id}
+                    className="topping-row"
+                  >
+
+                    <span>{item.tname}</span>
+
+                    <span>₹ {item.price}</span>
+
+                  </div>
+
+                ))
+
               )}
 
-              <hr />
-
-              <div className="d-flex justify-content-between">
-                <strong>Pizza Price</strong>
-
-                <strong>₹ {pizza.price}</strong>
-              </div>
-
-              <div className="d-flex justify-content-between mt-2">
-                <strong>Toppings</strong>
-
-                <strong>₹ {toppingsPrice}</strong>
-              </div>
-
-              <hr />
-
-              <div className="d-flex justify-content-between">
-                <h4>Total Cost</h4>
-
-                <h4 className="text-danger">
-                  ₹ {finalPrice}
-                </h4>
-              </div>
-
-              <button
-                className="btn btn-warning w-100 mt-4"
-                onClick={handleBuildPizza}
-              >
-                Build Ur Pizza
-              </button>
             </div>
+
+            <div className="price-summary">
+
+              <div className="summary-row">
+
+                <span>Pizza Price</span>
+
+                <span>₹ {pizza.price}</span>
+
+              </div>
+
+              <div className="summary-row">
+
+                <span>Toppings</span>
+
+                <span>₹ {toppingsPrice}</span>
+
+              </div>
+
+              <hr />
+
+              <div className="summary-total">
+
+                <span>Total</span>
+
+                <span>₹ {finalPrice}</span>
+
+              </div>
+
+            </div>
+
+            <button
+              className="build-btn"
+              onClick={handleBuildPizza}
+            >
+              🍕 Build My Pizza
+            </button>
+
           </div>
+
         </div>
+
       </div>
+
     </div>
   );
 }
